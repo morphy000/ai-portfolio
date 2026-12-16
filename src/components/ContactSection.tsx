@@ -35,18 +35,14 @@ export function ContactSection({ copy }: ContactSectionProps) {
         <CornerFrame
           border
           cornerSize={16}
-          className="bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.08),transparent_62%),#0b0b0e] px-6 py-10 sm:px-12 sm:py-14"
+          className="bg-[#09090b]/86 px-6 py-10 backdrop-blur-md sm:px-12 sm:py-14"
         >
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <div className="max-w-xl">
-              {/* Eyebrow #2 of 2 allowed on page */}
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                {copy.eyebrow}
-              </div>
-              <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-white sm:text-4xl">
+              <h2 className="text-3xl font-light tracking-[-0.02em] text-white sm:text-4xl">
                 {copy.heading}
               </h2>
-              <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed font-light text-zinc-400">
+              <p className="mt-3 max-w-[50ch] text-[15px] leading-relaxed font-light text-zinc-400">
                 {copy.subtext}
               </p>
             </div>

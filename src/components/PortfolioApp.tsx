@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { PORTFOLIO_COPY, type Lang } from "@/data/portfolio";
 import { GrainOverlay } from "./HudPrimitives";
+import { TreeDisplacementCanvas } from "./TreeDisplacementCanvas";
+import { DepthRail } from "./DepthRail";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { ProductShowcase } from "./ProductShowcase";
@@ -26,15 +28,20 @@ export function PortfolioApp() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#09090b] text-[#f4f4f6]">
+        {/* Persistent full-viewport WebGL camera gliding Crown -> Trunk -> Roots */}
+        <TreeDisplacementCanvas />
         <GrainOverlay />
+        <DepthRail lang={lang} />
         <Navbar lang={lang} onToggleLang={setLang} copy={copy.nav} />
-        <main>
+        <main className="relative z-10">
           <HeroSection copy={copy.hero} />
           <ProductShowcase lang={lang} copy={copy.systems} />
           <EngineeringBento copy={copy.scope} />
           <ExperienceAndStack copy={copy.experience} />
         </main>
-        <ContactSection copy={copy.contact} />
+        <div className="relative z-10">
+          <ContactSection copy={copy.contact} />
+        </div>
       </div>
     </MotionConfig>
   );
