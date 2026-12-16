@@ -504,7 +504,8 @@ export function TreeDisplacementCanvas() {
       texReady = 1;
       startTime = performance.now();
     };
-    img.src = "/hero-tree.png";
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    img.src = `${basePath}/hero-tree.png`;
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -689,7 +690,7 @@ export function TreeDisplacementCanvas() {
         className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center bg-[#09090b]"
       >
         <img
-          src="/hero-tree.png"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/hero-tree.png`}
           alt=""
           className="h-[85vh] w-auto object-contain opacity-85 mix-blend-lighten"
         />

@@ -25,6 +25,8 @@ export function ProductShowcase({ lang, copy }: ProductShowcaseProps) {
 
   const active =
     copy.cases.find((c) => c.id === activeId) ?? copy.cases[0];
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const previewSrc = `${basePath}${active.preview.src}`;
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -218,7 +220,7 @@ export function ProductShowcase({ lang, copy }: ProductShowcaseProps) {
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden">
                       <img
-                        src={active.preview.src}
+                        src={previewSrc}
                         alt={active.preview.alt}
                         className="h-full w-full object-cover brightness-[0.98] transition-all duration-500 group-hover:scale-[1.015] group-hover:brightness-105"
                       />
@@ -294,7 +296,7 @@ export function ProductShowcase({ lang, copy }: ProductShowcaseProps) {
                 </button>
               </div>
               <img
-                src={active.preview.src}
+                src={previewSrc}
                 alt={active.preview.alt}
                 className="max-h-[80vh] w-full bg-[#09090b] object-contain"
               />
